@@ -26,7 +26,6 @@
 #include <future>
 #include <mutex>
 #include <stdexcept>
-#include <tinyformat.h>
 #include <gtest/gtest.h>
 
 enum class MessageID
@@ -134,7 +133,7 @@ TEST(srpc, hello)
 
     auto server = srpc::server<MessageID>(upstream, downstream);
     server.handle<HELLO>([] (std::string name) {
-        return tfm::format("Hello %s!", name);
+        return "Hello " + name + "!";
     });
     auto f = std::async(std::launch::async, [&] () {
         server.once();

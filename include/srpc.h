@@ -396,13 +396,13 @@ namespace srpc
     }
 
     inline
-    void pack(output_channel&, const std::monostate&) {}
+    void pack(output_channel&, const std::monostate&, uint32_t) {}
 
     template <typename... Tp>
     void pack(output_channel& channel, const std::variant<Tp...>& value, uint32_t max_bytes)
     {
-        pack(channel, static_cast<uint32_t>(value.index()));
-        std::visit([&channel] (const auto& active) {
+        pack(channel, static_cast<uint32_t>(value.index()), max_bytes);
+        std::visit([&channel, max_bytes] (const auto& active) {
             pack(channel, active, max_bytes);
         }, value);
     }
@@ -411,7 +411,7 @@ namespace srpc
     void pack(output_channel& channel, const std::vector<T>& value, uint32_t max_bytes)
     {
         auto size = static_cast<uint32_t>(value.size());
-        if (size > max_bytes / sizeof(std::vector<T>::value_type))
+        if (size > max_bytes / sizeof(typename std::vector<T>::value_type))
         {
             throw std::runtime_error("srpc vector payload too large");
         }
@@ -563,7 +563,7 @@ namespace srpc
                 return;
             }
 
-            unpack_variant_by_index<I + 1>(channel, index, value);
+            unpack_variant_by_index<I + 1>(channel, index, value, max_bytes);
             return;
         }
 
