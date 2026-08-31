@@ -78,6 +78,7 @@ if(SRPC_BUILD_TESTING)
 
     add_executable(srpc-test
         test/srpc_test.cpp
+        test/srpc_net_test.cpp
     )
     target_link_libraries(srpc-test PRIVATE srpc::srpc GTest::gtest GTest::gtest_main)
 
