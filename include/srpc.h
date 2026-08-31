@@ -1,4 +1,4 @@
-// srpc - simple rempte procedure calls
+// srpc - simple remote procedure calls
 // Copyright 2011-2023 Sean Farrell
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -961,7 +961,7 @@ namespace srpc
         //! @tparam Func Message id.
         //! @tparam Args Argument types.
         //! @param args Call arguments.
-        //! @return Remote call result value.
+        //! @return remote call result value.
         //! @throws std::runtime_error If the server reports an error.
         template <Enum Func, typename... Args>
         auto call(Args&&... args) -> typename message_traits<Func>::result

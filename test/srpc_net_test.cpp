@@ -1,4 +1,4 @@
-// srpc - simple rempte procedure calls
+// srpc - simple remote procedure calls
 // Copyright 2011-2026 Sean Farrell
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
